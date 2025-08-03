@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title_block %}Change Profile Picture{% endblock %}
+
+{% block body_block %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="text-center">
+<form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">change</button>
+    </form>
+    </div>
+</div>
+{% endblock %}
