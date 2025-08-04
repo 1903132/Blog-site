@@ -1,6 +1,29 @@
 {% extends 'base.html' %}
 {% block title_block %}Blog Details{% endblock %}   
 {% block body_block %}
-
+<h2><b>{{ blog.blog_title }}</b></h2>
+<h5>Published By {{ blog.author }} on {{ blog.published_date }}</h5>
+<h5>updated on {{ blog.updated_date }}</h5>
+<h6>Likes: {{ blog.blog_likes.count }} | Comments: {{ blog.blog_comments.count }}</h6>{% if blog.blog_image %}
+            <img src="{{ blog.blog_image.url }}" title="{{ blog.blog_title }}" width="100%" alt="{{ blog.blog_title }}">
+        {% endif %}
+<p>{{ blog.blog_content|linebreaks}}</p>
+<h5>posted by: <span class="text-primary">{{ blog.author }}</span></h5>
+    {% if not liked %}    
+<a href="{% url 'AppBlog:like_blog' pk=blog.pk %}"><i class="fa-regular fa-thumbs-up"></i></a>
+{% else %}
+<a href="{% url 'AppBlog:unlike_blog' pk=blog.pk %} "><i class="fa-regular fa-thumbs-down"></i></a>
+{% endif %}
+   <h5>Comment:</h5>
+   {% for comment in blog.blog_comments.all %}
+   <p>{{ comment.comment_text }}</p>
+   <p>Commented By: {{ comment.user.username }} on {{ comment.comment_date }}</p>
+   <hr>
+   {% endfor %}
+   <form method="POST">
+        {{ form.as_p }}
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">Add Comment</button>
+        </form>
 
 {% endblock %}

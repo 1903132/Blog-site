@@ -1,7 +1,26 @@
 {% extends "base.html" %}
+{% load custome_filters %}
 {% block title_block %}Home {% endblock %}
 {% block body_block %}
+{% for blog in Blog %}
+<h2><b>{{ blog.blog_title }}</b></h2>
+<h5>By {{ blog.author.username }} on {{ blog.published_date }}</h5>
 
-<h1>I am blog homepage</h1> 
+<div class="row">
+    <div class="col-sm-4">
+        {% if blog.blog_image %}
+            <img src="{{ blog.blog_image.url }}" title="{{ blog.blog_title }}" width="100%" alt="{{ blog.blog_title }}">
+        {% endif %}
+    </div>
+    <div class="col-sm-8">
+        <p>{{ blog.blog_content|range_filter|linebreaks}}</p>
+        <a href="{% url 'AppBlog:blog_details' blog.slug %}" class="btn btn-secondary">Read More</a>
+<h5>posted by: <span class="text-primary">{{ blog.author }}</span></h5>
+<h6>Likes: {{ blog.blog_likes.count }} | Comments: {{ blog.blog_comments.count }}</h6>
 
+</div>
+
+</div> 
+<br>
+    {% endfor %}
 {% endblock %}

@@ -1,6 +1,15 @@
 {% extends 'base.html' %}
+{% load custome_filters %}
 {% block title_block %}Blog Details{% endblock %}   
 {% block body_block %}
-
-
+{% for blog in user.post_author.all%}
+<h3><b>{{ blog.blog_title }}</b></h3>
+<h5>Published By {{ blog.author }} on {{ blog.published_date }}</h5>
+ {% if blog.blog_image %}
+            <img src="{{ blog.blog_image.url }}" title="{{ blog.blog_title }}" width="100%" alt="{{ blog.blog_title }}">
+        {% endif %}<br>
+<p>{{ blog.blog_content|range_filter|linebreaks}}</p>
+<a href="{% url 'AppBlog:blog_details' blog.slug %}" class="btn btn-secondary">Read More</a>
+<a href="{% url 'AppBlog:edit_blog' pk=blog.pk %}" class="btn btn-primary"> Edit blog </a>
+{% endfor %}
 {% endblock %}
